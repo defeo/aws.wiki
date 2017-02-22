@@ -9,3 +9,8 @@ Il est possible de configurer l'espace de travail pour faire tourner
 PHPMyAdmin (ou toute autre application) sur un port alternatif,
 permettant ainsi d'utiliser les deux en parallèle. Suivre
 [ces instructions](https://docs.c9.io/docs/multiple-ports#section-how-to-run-phpmyadmin-at-the-same-time-as-your-nodejs-ruby-on-rails-or-other-application).
+
+## Contrôler l'état de Cloud9
+
+Pour connaître l'état de fonctionnement des service de Cloud9 :
+<https://status.c9.io/>.
