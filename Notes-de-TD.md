@@ -193,12 +193,67 @@ PHP, JavaScript et Twig. Ensuite :
 
 9. Jamais deux `render()` dans un gestionnaire, jamais deux `return`.
 
+10. Dans la partie optionnelle de Silex, pour passer la sortie d'un
+    template à l'objet `Response`, il faut évidemment faire :
+	
+	```php
+	$res->setContent($app['twig']->render(...));
+	```
+
 Ce TD, plutôt long, est conçu pour être fait en 4-5h. On pourra étaler
-sur plus d'une séance.
+sur plus d'une séance, en poussant les plus lents à ne pas s'arrêter
+sur la partie optionnelle.
 
 **Solution :** https://gist.github.com/defeo/843efb1d741411a133bd
 
 ## Comptes utilisateurs, AJAX, Server Push
+
+Ce TD, extrêmement long, est conçu pour être développé en plusieurs
+séances.  Réalistiquement, on veut que tous les élèves puissent
+arriver à compléter la partie 4 : c'est le minimum indispensable pour
+réussir un projet.  Les parties 5-6 sont désirables, car introduisent
+AJAX : un étudiant qui maîtrise ces parties, peut aspirer à une bonne
+note au projet.  Tout le reste, surtout dans le TD pour Node, est
+plutôt avancé, et destiné aux étudiants qui veulent programmer des
+jeux.
+
+Voici quelques blocages classiques :
+
+1. Ne pas oublier de cloner à partir de https://github.com/defeo/aws-project.
+
+2. Pour la version Node, beaucoup de blocages au début du TD à cause
+   de la configuration de PHPMyAdmin / Node. Voir
+   [les instructions pour Cloud 9](Cloud-9).
+   
+3. En Node, attention aux callbacks. L'erreur la plus courante est
+   
+   ```javascript
+   app.get('/list', function(req, res) {
+     db.query('SELECT * FROM users', function(err, rows) {
+       if (!err) {
+         // do something
+	   }
+     });
+	 res.render('template.twig', { ... });
+   });
+   ```
+   
+   Évidemment, le `render` va dans la callback.
+   
+4. Aussi bien en Node qu'en Silex, on voit souvent du code similaire à
+   celui-ci :
+   
+   ```php
+   $users = $app['db']->execute('SELECT * FROM users');
+   $tmp = array();
+   foreach ($users as $col => $val) {
+     $tmp[$col] = $val;
+   }
+   $app['twig']->render('template.twig', $tmp);
+   ```
+   
+   Même si ce code marche, et la naïveté n'est pas très grave, la
+   copie dans `$tmp` est évidemment inutile.
 
 **Solution (partielle) :** https://gist.github.com/defeo/f5cedb1e06e20234bc2d
 
